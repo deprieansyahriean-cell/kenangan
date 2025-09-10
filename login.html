@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Buku Cinta ❤️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #ee9ca7, #ffdde1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      overflow: hidden;
+      position: relative;
+    }
+    /* Container utama */
+    #pinScreen {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      text-align: center;
+      width: 300px;
+      z-index: 10;
+      position: relative;
+    }
+    /* Foto persegi */
+    #userPhoto {
+      width: 120px;
+      height: 120px;
+      border-radius: 10px;
+      object-fit: cover;
+      margin-bottom: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    }
+    h2 {
+      margin-bottom: 15px;
+      color: #ff4e50;
+    }
+    #pinInput {
+      font-size: 22px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+      width: 180px;
+      letter-spacing: 8px;
+      margin-bottom: 15px;
+    }
+    /* Keypad angka */
+    .keypad {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 15px 0;
+    }
+    .keypad button {
+      padding: 15px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff4e50;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .keypad button:hover {
+      background: #e73c7e;
+      transform: scale(1.05);
+    }
+    #actionBtn {
+      background: #4CAF50;
+    }
+    #actionBtn:hover { background: #388E3C; }
+    #clearBtn {
+      background: #999;
+    }
+    #clearBtn:hover {
+      background: #666;
+    }
+
+    /* Efek hati jatuh */
+    .heart {
+      position: absolute;
+      top: -20px;
+      font-size: 20px;
+      color: red;
+      animation: fall linear forwards;
+      pointer-events: none;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Login Box -->
+  <div id="pinScreen">
+    <img src="img/iyan.jpg" alt="Foto Saya" id="userPhoto">
+    <h2>PIN DULU SAYANG 🔒</h2>
+    <input type="password" id="pinInput" placeholder="****" maxlength="4" readonly><br>
+
+    <div class="keypad">
+      <button onclick="addDigit('1')">1</button>
+      <button onclick="addDigit('2')">2</button>
+      <button onclick="addDigit('3')">3</button>
+      <button onclick="addDigit('4')">4</button>
+      <button onclick="addDigit('5')">5</button>
+      <button onclick="addDigit('6')">6</button>
+      <button onclick="addDigit('7')">7</button>
+      <button onclick="addDigit('8')">8</button>
+      <button onclick="addDigit('9')">9</button>
+      <button id="clearBtn" onclick="clearPIN()">⌫</button>
+      <button onclick="addDigit('0')">0</button>
+      <button id="actionBtn" onclick="checkPIN()">OK ✅</button>
+    </div>
+
+    <p id="pinError" style="color:red; display:none;">PIN salah! Coba lagi.</p>
+  </div>
+
+  <script>
+    const PIN = "1007"; // PIN Rahasia
+
+    function addDigit(num) {
+      const pinInput = document.getElementById("pinInput");
+      if (pinInput.value.length < 4) {
+        pinInput.value += num;
+      }
+    }
+
+    function clearPIN() {
+      const pinInput = document.getElementById("pinInput");
+      pinInput.value = pinInput.value.slice(0, -1);
+    }
+
+    function checkPIN() {
+      const input = document.getElementById("pinInput").value;
+      if (input === PIN) {
+        window.location.href = "book.html";
+      } else {
+        document.getElementById("pinError").style.display = "block";
+        document.getElementById("pinInput").value = "";
+      }
+    }
+
+    // Efek hati jatuh
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.textContent = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = Math.random() * 20 + 15 + "px";
+      heart.style.animationDuration = Math.random() * 3 + 2 + "s";
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 5000);
+    }
+    setInterval(createHeart, 500);
+  </script>
+</body>
+</html>
